@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://d1w5ccem33kle"]
+
+[ext_resource type="Script" uid="uid://4ws72oo1xlmr" path="res://scenes/player/player.gd" id="1_dovo2"]
+[ext_resource type="Texture2D" uid="uid://dxddnbhew7g8b" path="res://assets/tilemap-characters.png" id="2_gmlin"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
+atlas = ExtResource("2_gmlin")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p47bc"]
+atlas = ExtResource("2_gmlin")
+region = Rect2(25, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_75vfm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvxji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p47bc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0owmy"]
+size = Vector2(20, 23)
+
+[node name="Player" type="CharacterBody2D" unique_id=129771497]
+script = ExtResource("1_dovo2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1958947173]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_75vfm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1181240861]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_0owmy")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=450848054]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=956137866]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_0owmy")
