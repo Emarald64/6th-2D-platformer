@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://wnxgbqgfuqe5"]
+
+[ext_resource type="Texture2D" uid="uid://1xpiooe5tury" path="res://assets/tilemap.png" id="1_iif0t"]
+[ext_resource type="Script" uid="uid://cl8kp13te4nfc" path="res://scenes/spring/spring.gd" id="1_iqvux"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iqvux"]
+size = Vector2(18, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_irsck"]
+atlas = ExtResource("1_iif0t")
+region = Rect2(152, 95, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0re8"]
+atlas = ExtResource("1_iif0t")
+region = Rect2(133, 95, 18, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o0gog"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_irsck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0re8")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Spring" type="Area2D" unique_id=763914865]
+script = ExtResource("1_iqvux")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=895270957]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_iqvux")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1945371682]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_o0gog")
+frame = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
