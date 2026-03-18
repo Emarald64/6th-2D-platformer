@@ -1,19 +1,22 @@
 extends CharacterBody2D
 
+const gravity=800
+const ACCEL = 800
+const maxXSpeed=300
+const JUMP_VELOCITY = -250
+const maxFallSpeed=1000
+const maxJumpTime=0.25
+const jump_accel=-500
+const stoppingAccelMultiplier=2
 
-const ACCEL = 1000
-const JUMP_VELOCITY = -400
-const dampening:=0.15
 
 var hasJumped:=false
 var started_timer:=false
 var deaths:=0
-var jumpTime:=0.0
+var jumpTime:=0.0 
 
 @onready var checkpoint:Node2D=get_node('../StartPos')
 
-const maxJumpTime=0.125
-const jump_accel=-400
 
 var animating:=false
 
@@ -30,9 +33,9 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		#if $AnimatedSprite2D.frame==0 or jumpTime<maxJumpTime:$AnimatedSprite2D.frame=2
-		velocity += get_gravity() * delta
+		if not animating:velocity.y=min((gravity * delta)+velocity.y,maxFallSpeed)
 		$AnimatedSprite2D.stop()
-		$AnimatedSprite2D.frame=0
+		#$AnimatedSprite2D.frame=0
 		if not started_timer:
 			$coyoteTimer.start()
 			started_timer=true
@@ -40,7 +43,7 @@ func _physics_process(delta: float) -> void:
 		#$AnimatedSprite2D.frame=0
 		if velocity.x!=0:
 			$AnimatedSprite2D.play()
-			$AnimatedSprite2D.speed_scale=absf(velocity.x/200)
+			$AnimatedSprite2D.speed_scale=absf(velocity.x/100)
 		else:
 			$AnimatedSprite2D.stop()
 			$AnimatedSprite2D.frame=0
@@ -64,12 +67,12 @@ func _physics_process(delta: float) -> void:
 		var direction := Input.get_axis("move_left", "move_right")
 		if direction:
 			#get_parent().startTimer()
-			$AnimatedSprite2D.flip_h=direction<0
+			$AnimatedSprite2D.flip_h=direction>0
 			#$Flashlights.scale.x=signf(direction)
-			velocity.x+=direction*ACCEL*delta*(1 if signf(velocity.x)==signf(direction) else 2)
+			velocity.x+=direction*ACCEL*delta*(1 if signf(velocity.x)==signf(direction) else stoppingAccelMultiplier)
 		else:
-			velocity.x-=minf(ACCEL*2*delta,abs(velocity.x))*signf(velocity.x)
-		#velocity.x*=pow(dampening,delta)
+			velocity.x-=minf(ACCEL*stoppingAccelMultiplier*delta,abs(velocity.x))*signf(velocity.x)
+		velocity.x=clampf(velocity.x,-maxXSpeed,maxXSpeed)
 		move_and_slide()
 	else:velocity.x=0
 
@@ -82,20 +85,21 @@ func respawn() -> void:
 		#$SoundPlayer.stream=preload("res://assets/sfx/hurt.wav")
 		#$SoundPlayer.play()
 		# shake camera
-		$Camera2D.add_trauma(0.3)
+		#$Camera2D.add_trauma(0.3)
 		
 		# Stop walking animation
-		$AnimatedSprite2D.speed_scale=0.0
+		$AnimatedSprite2D.stop()
 		
 		# Update ending text
 		deaths+=1
-		get_node("/root/main/End Area/Deaths").text="Deaths: "+str(deaths)
+		#get_node("/root/main/End Area/Deaths").text="Deaths: "+str(deaths)
 		
 		# wait for 0.5 seconds
 		await get_tree().create_timer(0.5).timeout
 		
 		# move to checkpoint
 		position=checkpoint.global_position
+		velocity=Vector2.ZERO
 		
 		# reset lights
 		#get_parent().setModulateBrighness(checkpointModulate)
