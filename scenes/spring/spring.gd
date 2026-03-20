@@ -4,5 +4,5 @@ extends Area2D
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
-		body.velocity.y=min(strength*(1.5 if Input.is_action_pressed("jump") else 1),body.velocity.y)
+		body.velocity.y=min(strength*(1.5 if Input.is_action_pressed("jump") else 1.0),body.velocity.y)
 	$AnimatedSprite2D.play()

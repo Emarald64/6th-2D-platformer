@@ -85,7 +85,7 @@ func respawn() -> void:
 		#$SoundPlayer.stream=preload("res://assets/sfx/hurt.wav")
 		#$SoundPlayer.play()
 		# shake camera
-		#$Camera2D.add_trauma(0.3)
+		$Camera2D.add_trauma(0.3)
 		
 		# Stop walking animation
 		$AnimatedSprite2D.stop()

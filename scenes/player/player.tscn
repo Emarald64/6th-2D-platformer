@@ -41,9 +41,13 @@ position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_0owmy")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=450848054]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=956137866]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_0owmy")
 
 [node name="coyoteTimer" type="Timer" parent="." unique_id=2103772137]
+
+[connection signal="body_entered" from="Hurtbox" to="." method="respawn" unbinds=1]
