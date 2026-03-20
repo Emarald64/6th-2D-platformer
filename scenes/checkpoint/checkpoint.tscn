@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://rpm4tejrddy7"]
+
+[ext_resource type="Script" uid="uid://dpkjx7tc7wylm" path="res://scenes/checkpoint/checkpoint.gd" id="1_qopk8"]
+[ext_resource type="Texture2D" uid="uid://1xpiooe5tury" path="res://assets/tilemap.png" id="2_2kgby"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sg1lo"]
+size = Vector2(18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hacf6"]
+atlas = ExtResource("2_2kgby")
+region = Rect2(209, 95, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_04dhy"]
+atlas = ExtResource("2_2kgby")
+region = Rect2(228, 95, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5ejf"]
+atlas = ExtResource("2_2kgby")
+region = Rect2(209, 114, 18, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i5ghl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hacf6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_04dhy")
+}],
+"loop": true,
+"name": &"Up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5ejf")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Checkpoint" type="Area2D" unique_id=737715916]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_qopk8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1887633318]
+shape = SubResource("RectangleShape2D_sg1lo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1981582873]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_i5ghl")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
