@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dldwmgq8ww6gp"]
+
+[ext_resource type="Script" uid="uid://cok7cn1xmajxt" path="res://scenes/box/box.gd" id="1_vf6jd"]
+[ext_resource type="Texture2D" uid="uid://1xpiooe5tury" path="res://assets/tilemap.png" id="2_sok70"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q06x"]
+atlas = ExtResource("2_sok70")
+region = Rect2(114, 19, 18, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ow5a4"]
+size = Vector2(18, 18)
+
+[node name="Box" type="AnimatableBody2D" unique_id=1087525283]
+script = ExtResource("1_vf6jd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=888134509]
+texture_filter = 1
+texture = SubResource("AtlasTexture_6q06x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1645705222]
+shape = SubResource("RectangleShape2D_ow5a4")

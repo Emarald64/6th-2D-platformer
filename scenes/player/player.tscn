@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://4ws72oo1xlmr" path="res://scenes/player/player.gd" id="1_dovo2"]
 [ext_resource type="Texture2D" uid="uid://dxddnbhew7g8b" path="res://assets/tilemap-characters.png" id="2_gmlin"]
+[ext_resource type="Script" uid="uid://m4k02p2uleyy" path="res://scenes/player/camera_2d.gd" id="3_gmlin"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
 atlas = ExtResource("2_gmlin")
@@ -49,5 +50,13 @@ position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_0owmy")
 
 [node name="coyoteTimer" type="Timer" parent="." unique_id=2103772137]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=207983524]
+offset = Vector2(100, 0)
+zoom = Vector2(2, 2)
+limit_left = -180
+limit_top = 0
+limit_bottom = 0
+script = ExtResource("3_gmlin")
 
 [connection signal="body_entered" from="Hurtbox" to="." method="respawn" unbinds=1]

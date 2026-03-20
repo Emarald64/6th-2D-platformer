@@ -1,6 +1,6 @@
-extends CharacterBody2D
+class_name Player extends CharacterBody2D
 
-const gravity=800
+#const gravity=800
 const ACCEL = 800
 const maxXSpeed=300
 const JUMP_VELOCITY = -250
@@ -33,7 +33,8 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		#if $AnimatedSprite2D.frame==0 or jumpTime<maxJumpTime:$AnimatedSprite2D.frame=2
-		if not animating:velocity.y=min((gravity * delta)+velocity.y,maxFallSpeed)
+		if not animating:
+			velocity.y=min((get_gravity().y * delta)+velocity.y,maxFallSpeed)
 		$AnimatedSprite2D.stop()
 		#$AnimatedSprite2D.frame=0
 		if not started_timer:
@@ -85,7 +86,7 @@ func respawn() -> void:
 		#$SoundPlayer.stream=preload("res://assets/sfx/hurt.wav")
 		#$SoundPlayer.play()
 		# shake camera
-		$Camera2D.add_trauma(0.3)
+		#$Camera2D.add_trauma(0.3)
 		
 		# Stop walking animation
 		$AnimatedSprite2D.stop()
@@ -94,13 +95,17 @@ func respawn() -> void:
 		deaths+=1
 		#get_node("/root/main/End Area/Deaths").text="Deaths: "+str(deaths)
 		
-		# wait for 0.5 seconds
-		await get_tree().create_timer(0.5).timeout
+		#if far enough from last checkpoint, blackout
+		#if absf(checkpoint.global_position.x-$Camera2D.get_screen_center_position().x)>500:
+		get_parent().display_screen_wipe()
+		
 		
 		# move to checkpoint
 		position=checkpoint.global_position
 		velocity=Vector2.ZERO
 		
+		# wait for 0.5 seconds
+		await get_tree().create_timer(0.5).timeout
 		# reset lights
 		#get_parent().setModulateBrighness(checkpointModulate)
 		#setFlashlightScale(checkpointFlashlightBrightness)

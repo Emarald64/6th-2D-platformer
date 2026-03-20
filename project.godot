@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [display]
 
-window/stretch/mode="canvas_items"
+window/default_gravity=980.0
 
 [input]
 
@@ -60,6 +60,7 @@ reset={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+2d/default_gravity=800.0
 
 [rendering]
 
